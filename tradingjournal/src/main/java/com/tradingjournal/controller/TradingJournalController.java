@@ -33,6 +33,7 @@ public class TradingJournalController {
 		return new ResponseEntity<TradingJournalEntity>(entry,HttpStatus.OK);
 	}
 	
+	
 	@GetMapping
 	public ResponseEntity<List<TradingJournalEntity>> getAllEntries(){
 		List<TradingJournalEntity> allEntries = tradingJournalService.getAllEntries();
@@ -48,13 +49,16 @@ public class TradingJournalController {
 	
 	@PutMapping("/{id}")
 	public ResponseEntity<TradingJournalEntity> updateEntry(@PathVariable long id, @RequestBody TradingJournalEntity journalEntity) {
-		TradingJournalEntity updateEntry = tradingJournalService.updateEntry(null, journalEntity);
+		TradingJournalEntity updateEntry = tradingJournalService.updateEntry(id, journalEntity);
 		
 		return new ResponseEntity<TradingJournalEntity>(updateEntry,HttpStatus.OK);
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deleteEntry(@PathVariable long id) {
+	public ResponseEntity<String> deleteEntry(@PathVariable long id) {
 		tradingJournalService.deleteEntry(id);
+		return new ResponseEntity<>("Successfully deleted id : " + id,HttpStatus.OK);
 	}
+	
+	//if i am sending post request with id only or any exception that is comming in postman, how do i send appropriate message?
 }

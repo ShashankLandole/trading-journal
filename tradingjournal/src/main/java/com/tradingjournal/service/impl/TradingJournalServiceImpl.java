@@ -1,8 +1,11 @@
 package com.tradingjournal.service.impl;
 
 import java.util.List;
+
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +18,8 @@ import com.tradingjournal.service.TradingJournalService;
 @Service
 public class TradingJournalServiceImpl implements TradingJournalService {
 	
+	
+	private static final Logger logger = LoggerFactory.getLogger(TradingJournalServiceImpl.class);
 	
 	@Autowired
 	private JournalRepo journalRepo; 
@@ -38,7 +43,7 @@ public class TradingJournalServiceImpl implements TradingJournalService {
 
 	@Override
 	public TradingJournalEntity createEntry(TradingJournalEntity entry) {
-		
+		logger.info("saving the entity");
 		return Optional.ofNullable(entry)
 				.map((s)->journalRepo.save(s))
 				.orElseThrow(()-> new NullObjectException("null obejct"));
@@ -77,6 +82,8 @@ public class TradingJournalServiceImpl implements TradingJournalService {
 		TradingJournalEntity entryById = journalRepo.findById(id).orElseThrow(()-> new ResourceNotFoundException("Id Not Found " + id));
 		
 		journalRepo.delete(entryById);
+		
+		//return "successfully deleted id " + id;
 
 	}
 

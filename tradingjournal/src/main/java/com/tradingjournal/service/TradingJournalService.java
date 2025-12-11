@@ -15,6 +15,6 @@ public interface TradingJournalService {
 	TradingJournalEntity createEntry(TradingJournalEntity entry);
     TradingJournalEntity getEntryById(Long id);
     TradingJournalEntity updateEntry(Long id,TradingJournalEntity entry);
-    void deleteEntry(Long id);
+    void  deleteEntry(Long id);
 
 }

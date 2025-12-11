@@ -10,6 +10,13 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ErrorResponse {
+	
+	
+	 public ErrorResponse(int statusCode, String message) {
+		super();
+		this.statusCode = statusCode;
+		this.message = message;
+	}
 	 private int statusCode;
 	    private String message;
 		
